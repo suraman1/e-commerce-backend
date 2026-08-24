@@ -7,7 +7,8 @@ const signupUser = async (req, res) => {
   const { name, email, password } = req.body;
   try {
     const userExists = User.findOne({email});
-    if (userExists) {
+    
+    if (!userExists) {
       return res.status(400).json({
         status: "Error",
         message: "User already exists"
@@ -29,7 +30,6 @@ const signupUser = async (req, res) => {
         _id: user._id,
         name: user.name,
         email: user.email,
-        token: generateToken(user._id)
       },
     });
   } catch (e) {
@@ -53,13 +53,15 @@ const loginUser = async (req, res) => {
         })
     }
 
-    const isValid = await bcrypt.compare(password, user.passowerd);
+    const isValid = await bcrypt.compare(password, user.password);
 
     if (!isValid) {
         return res.status(400).json({
             message: "Invalid email or password"
         });
     }
+
+    req.user = user;
     req.user.role = user.role;
 
     return res.status(200).json({

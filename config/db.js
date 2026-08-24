@@ -1,8 +1,8 @@
 const mongoose = require("mongoose");
 
 const connectToDB = async () => {
-  mongoose
-  .connect("mongodb://localhost:27107/ecommerce")
+  await mongoose
+  .connect("mongodb://localhost:27017/ecommerce")
   .then(() => console.log(`Connnected to db successfully`))
   .catch((e) => {
     console.log(`Error connecting to db ${e}`);

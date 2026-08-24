@@ -2,9 +2,7 @@ services:
   node_app:
     build:
       context: .
-      args: 
-       NODE_ENV: production
+      target: production
     environment:
       - NODE_ENV=production
-    command: node index.
     
